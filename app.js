@@ -1,7 +1,7 @@
-// Lógica Principal de Interacción UI, Filtros y Modales para Chimpunes Zapatillas
+// Lógica de Renderizado, Filtros y Modales para PLATANITOS SPORT
 
 let currentCategory = "todos";
-let currentGender = "todos";
+let currentAudience = "todos";
 let searchQuery = "";
 let currentModalProductId = null;
 
@@ -13,30 +13,24 @@ document.addEventListener("DOMContentLoaded", () => {
   initDrawer();
   initMobileMenu();
   initSmoothScroll();
-  updateStoreInfoUI();
 });
 
-// Actualiza los datos de contacto y slogans en la interfaz desde STORE_CONFIG
-function updateStoreInfoUI() {
-  document.title = `${STORE_CONFIG.name} - ${STORE_CONFIG.slogan}`;
-}
-
-// Renderizado dinámico de tarjetas de productos
 function renderProducts() {
   const grid = document.getElementById("productsGrid");
   const noResults = document.getElementById("noResults");
   if (!grid) return;
 
   const filtered = PRODUCTS.filter(product => {
-    // Filtro por Categoría
+    // Filtro por Categoria
     const matchCat = (currentCategory === "todos" || product.category === currentCategory);
-    // Filtro por Género
-    const matchGen = (currentGender === "todos" || product.gender === currentGender || product.gender === "unisex");
+    // Filtro por Audiencia (Hombres / Mujeres / Niños)
+    const matchAud = (currentAudience === "todos" || product.audience === currentAudience);
     // Filtro por Búsqueda
     const matchSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                         product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                        product.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchCat && matchGen && matchSearch;
+                        product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        product.audience.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCat && matchAud && matchSearch;
   });
 
   if (filtered.length === 0) {
@@ -55,7 +49,7 @@ function renderProducts() {
       <div class="product-card" data-id="${product.id}">
         <div class="product-badge-wrap">
           ${product.badge ? `<span class="badge ${getBadgeClass(product.badge)}">${product.badge}</span>` : ""}
-          <span class="gender-pill ${product.gender}">${capitalize(product.gender)}</span>
+          <span class="audience-pill ${product.audience}">${getAudienceLabel(product.audience)}</span>
         </div>
 
         <div class="product-img-wrap" onclick="openProductModal('${product.id}')">
@@ -66,7 +60,7 @@ function renderProducts() {
         </div>
 
         <div class="product-content">
-          <div class="product-category">${product.category.toUpperCase()}</div>
+          <div class="product-category">${product.category.toUpperCase()} | ${getAudienceLabel(product.audience).toUpperCase()}</div>
           <h3 class="product-title" onclick="openProductModal('${product.id}')">${product.name}</h3>
 
           <div class="product-rating">
@@ -74,10 +68,10 @@ function renderProducts() {
               <i class="ri-star-fill"></i>
               <span>${product.rating}</span>
             </div>
-            <span class="reviews-count">(${product.reviews} opiniones)</span>
+            <span class="reviews-count">(${product.reviews} clientes)</span>
           </div>
 
-          <div class="size-selector-label">Selecciona tu talla:</div>
+          <div class="size-selector-label">Tallas disponibles:</div>
           <div class="size-buttons">
             ${product.sizes.map(size => `
               <button class="btn-size ${size === activeSize ? 'active' : ''}" 
@@ -96,7 +90,7 @@ function renderProducts() {
 
           <div class="product-actions">
             <button class="btn-add-cart" onclick="cart.addToCart('${product.id}')">
-              <i class="ri-shopping-cart-2-line"></i> Añadir al Carrito
+              <i class="ri-shopping-cart-2-line"></i> Al Carrito
             </button>
             <button class="btn-whatsapp-buy" onclick="cart.quickBuyWhatsApp('${product.id}')" title="Comprar por WhatsApp">
               <i class="ri-whatsapp-line"></i>
@@ -112,15 +106,17 @@ function getBadgeClass(badge) {
   if (badge.includes("OFERTA")) return "badge-danger";
   if (badge.includes("NUEVO")) return "badge-success";
   if (badge.includes("MÁS VENDIDO")) return "badge-warning";
+  if (badge.includes("KIDS")) return "badge-kids";
   return "badge-primary";
 }
 
-function capitalize(str) {
-  if (!str) return "";
-  return str.charAt(0).toUpperCase() + str.slice(1);
+function getAudienceLabel(aud) {
+  if (aud === "hombres") return "♂️ Homres";
+  if (aud === "mujeres") return "♀️ Mujeres";
+  if (aud === "ninos") return "🧒 Niños";
+  return "Unisex";
 }
 
-// Cambio de talla seleccionada en la tarjeta
 function selectSize(productId, size, btnEl) {
   cart.setSelectedSize(productId, size);
   const card = btnEl.closest(".product-card");
@@ -130,7 +126,6 @@ function selectSize(productId, size, btnEl) {
   }
 }
 
-// Filtros por Categoria y Género
 function initFilterButtons() {
   const catButtons = document.querySelectorAll("[data-filter-cat]");
   catButtons.forEach(btn => {
@@ -142,18 +137,17 @@ function initFilterButtons() {
     });
   });
 
-  const genButtons = document.querySelectorAll("[data-filter-gen]");
-  genButtons.forEach(btn => {
+  const audButtons = document.querySelectorAll("[data-filter-aud]");
+  audButtons.forEach(btn => {
     btn.addEventListener("click", () => {
-      genButtons.forEach(b => b.classList.remove("active"));
+      audButtons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentGender = btn.getAttribute("data-filter-gen");
+      currentAudience = btn.getAttribute("data-filter-aud");
       renderProducts();
     });
   });
 }
 
-// Buscador
 function initSearch() {
   const searchInput = document.getElementById("searchInput");
   const searchClear = document.getElementById("searchClear");
@@ -176,7 +170,6 @@ function initSearch() {
   }
 }
 
-// Modal de Vista Rápida de Producto
 function openProductModal(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
@@ -193,7 +186,7 @@ function openProductModal(productId) {
   const modalSizes = document.getElementById("modalSizes");
 
   if (modalImg) modalImg.src = product.image;
-  if (modalCategory) modalCategory.textContent = `${product.category.toUpperCase()} | ${product.gender.toUpperCase()}`;
+  if (modalCategory) modalCategory.textContent = `${product.category.toUpperCase()} | ${getAudienceLabel(product.audience).toUpperCase()}`;
   if (modalTitle) modalTitle.textContent = product.name;
   if (modalPrice) modalPrice.textContent = `S/ ${product.price.toFixed(2)}`;
 
@@ -210,7 +203,7 @@ function openProductModal(productId) {
 
   if (modalSpecsList && product.specs) {
     modalSpecsList.innerHTML = Object.entries(product.specs).map(([key, val]) => `
-      <li><strong>${capitalize(key)}:</strong> ${val}</li>
+      <li><strong>${key.toUpperCase()}:</strong> ${val}</li>
     `).join("");
   }
 
@@ -268,7 +261,6 @@ function initModals() {
   }
 }
 
-// Carrito Drawer lateral
 function initDrawer() {
   const cartTrigger = document.getElementById("cartTrigger");
   const cartClose = document.getElementById("cartClose");
@@ -298,7 +290,6 @@ function initDrawer() {
   }
 }
 
-// Menú Móvil
 function initMobileMenu() {
   const menuToggle = document.getElementById("menuToggle");
   const navMenu = document.getElementById("navMenu");
@@ -310,16 +301,13 @@ function initMobileMenu() {
   }
 }
 
-// Smooth scroll para enlaces internos
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth'
-        });
+        target.scrollIntoView({ behavior: 'smooth' });
         const navMenu = document.getElementById("navMenu");
         if (navMenu) navMenu.classList.remove("active");
       }

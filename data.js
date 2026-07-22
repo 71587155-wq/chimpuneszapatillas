@@ -1,176 +1,182 @@
-// Catálogo de Productos - Chimpunes Zapatillas
+// Catálogo y Configuración de Productos - PLATANITOS SPORT
 // Bagua Grande - Amazonas | Tel: 955485818
 
 const STORE_CONFIG = {
-  name: "Chimpunes Zapatillas",
-  slogan: "chimpunes zapatillas para hombres y mujeres, con entrega de rapidez y la mejor calidad de zapatillas",
+  name: "PLATANITOS SPORT",
+  slogan: "PLATANITOS SPORT calidad de zapatillas para hombres y homres y niños, con entrega rapidez, puntualidad y disponibilidad inmendiata",
   whatsapp: "955485818",
   whatsappFull: "51955485818",
-  address: "Jr. Chachapoyas N° 597, Bagua Grande - Amazonas",
+  address: "Jr. Chachapoyas N° 567, Bagua Grande - Amazonas",
   city: "Bagua Grande, Amazonas - Perú",
   currency: "S/",
-  schedule: "Lunes a Sábado: 8:00 AM - 8:00 PM | Domingos: 9:00 AM - 2:00 PM"
+  schedule: "Lunes a Sábado: 8:00 AM - 8:30 PM | Domingos: 9:00 AM - 3:00 PM"
 };
 
 const PRODUCTS = [
+  // --- SECCIÓN HOMBRES ---
   {
-    id: "chimpun-01",
-    name: "Chimpunes Pro Mercurial FG (Pasto Natural)",
-    category: "chimpunes",
-    gender: "hombres",
-    price: 189.00,
-    originalPrice: 230.00,
+    id: "ps-men-01",
+    name: "Zapatillas Platanitos Sport Air Max Pro (Hombre)",
+    category: "running",
+    audience: "hombres",
+    price: 169.00,
+    originalPrice: 210.00,
     badge: "MÁS VENDIDO",
     rating: 4.9,
-    reviews: 42,
-    sizes: [38, 39, 40, 41, 42, 43],
-    image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80",
-    description: "Chimpunes de alto rendimiento diseñados para máxima velocidad y tracción en campo de césped natural. Capellada sintética ultra ligera con microtextura para un control preciso del balón.",
+    reviews: 48,
+    sizes: [39, 40, 41, 42, 43, 44],
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    description: "Zapatillas deportivas para hombre de alta calidad. Amortiguación neumática con cápsula de aire para máxima absorción de impacto durante carreras y deportes intensos.",
     specs: {
-      suela: "Tacos cónicos y de cuchilla FG (Firm Ground)",
-      material: "Sintético reforzado transpirable",
-      peso: "210g aprox",
-      uso: "Fútbol 11 / Campo de césped natural"
+      suela: "Cámara de aire + Goma antideslizante",
+      material: "Malla sintética transpirable ultraligera",
+      plantilla: "Anatómica de alta densidad",
+      uso: "Running, Gimnasio, Deporte activo"
     }
   },
   {
-    id: "chimpun-02",
-    name: "Chimpunes Turf Phantom GT (Pasto Sintético)",
+    id: "ps-men-02",
+    name: "Chimpunes Platanitos Mercurial Turf (Hombre)",
     category: "chimpunes",
-    gender: "unisex",
-    price: 165.00,
-    originalPrice: 199.00,
+    audience: "hombres",
+    price: 179.00,
+    originalPrice: 220.00,
     badge: "NUEVO",
     rating: 4.8,
-    reviews: 29,
-    sizes: [37, 38, 39, 40, 41, 42],
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-    description: "Chimpunes con suela de goma multi-taco especial para gras sintético y losas deportivas. Ofrece un agarre superior y absorción de impacto en las articulaciones.",
+    reviews: 31,
+    sizes: [38, 39, 40, 41, 42, 43],
+    image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80",
+    description: "Chimpunes de fútbol para césped sintético. Tacos bajos multidireccionales para agarre superior, aceleración rápida y protección del tobillo.",
     specs: {
-      suela: "Goma TF (Turf) multidireccional",
-      material: "Knit elástico con recubrimiento protector",
-      peso: "230g aprox",
+      suela: "Goma TF (Turf) reforzada para grass sintético",
+      material: "Sintético microtexturizado para toque fino",
+      peso: "215g",
       uso: "Futbol 7 / Gras sintético"
     }
   },
+
+  // --- SECCIÓN MUJERES ---
   {
-    id: "chimpun-03",
-    name: "Chimpunes Superfly Elite Pink (Mujer & Unisex)",
-    category: "chimpunes",
-    gender: "mujeres",
-    price: 179.00,
-    originalPrice: 215.00,
-    badge: "EXCLUSIVO",
-    rating: 5.0,
-    reviews: 18,
-    sizes: [36, 37, 38, 39, 40],
-    image: "https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=800&q=80",
-    description: "Modelo ergonómico adaptado para fútbol femenino y unisex. Ajuste con tobillera alta Dynamic Fit para mayor estabilidad y prevención de torceduras en giros rápidos.",
-    specs: {
-      suela: "Híbrida FG/AG para pasto y césped artificial",
-      material: "Textil Flyknit con protección lateral",
-      peso: "195g",
-      uso: "Alto Rendimiento / Competencia"
-    }
-  },
-  {
-    id: "running-01",
-    name: "Zapatillas Running Ultra Boost Pro",
+    id: "ps-women-01",
+    name: "Zapatillas Platanitos Sport Fit-Lady Rose (Mujer)",
     category: "running",
-    gender: "hombres",
-    price: 159.00,
-    originalPrice: 195.00,
-    badge: "OFERTA",
-    rating: 4.9,
-    reviews: 56,
-    sizes: [39, 40, 41, 42, 43, 44],
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-    description: "Zapatillas deportivas con tecnología de amortiguación reactiva en la entresuela. Reducen la fatiga muscular durante largas jornadas de entrenamiento y trote.",
-    specs: {
-      suela: "Goma antideslizante con tracción activa",
-      material: "Malla textil transpirable 3D",
-      plantilla: "OrthoLite acolchada",
-      uso: "Running, Gimnasio, Atletismo"
-    }
-  },
-  {
-    id: "running-02",
-    name: "Zapatillas Deportivas Fit-Lady Rose",
-    category: "running",
-    gender: "mujeres",
-    price: 145.00,
-    originalPrice: 180.00,
+    audience: "mujeres",
+    price: 149.00,
+    originalPrice: 189.00,
     badge: "RECOMENDADO",
-    rating: 4.9,
-    reviews: 33,
+    rating: 5.0,
+    reviews: 42,
     sizes: [36, 37, 38, 39, 40],
     image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
-    description: "Diseñadas especialmente para la anatomía femenina. Ultra livianas, con máxima flexibilidad y estilo elegante. Ideales para running, aeróbicos y caminatas.",
+    description: "Zapatillas deportivas femeninas ultra ligeras con diseño vanguardista. Perfectas para entrenamiento físico, trote matutino y caminatas diarias con máximo confort.",
     specs: {
-      suela: "EVA Ultra-light con inserts de goma",
-      material: "Malla respirable con refuerzos sintéticos",
-      plantilla: "Memory Foam adaptación anatómica",
-      uso: "Entrenamiento, Fitness, Uso diario"
+      suela: "EVA Flex ergonómica super liviana",
+      material: "Textil transpirable 3D respirable",
+      plantilla: "Memory Foam con memoria de forma",
+      uso: "Fitness, Aeróbicos, Caminatas"
     }
   },
   {
-    id: "urban-01",
-    name: "Zapatillas Urbanas Street Legend White Gold",
+    id: "ps-women-02",
+    name: "Zapatillas Urbanas Platanitos Glam White (Mujer)",
     category: "urbanas",
-    gender: "unisex",
+    audience: "mujeres",
     price: 139.00,
-    originalPrice: 170.00,
+    originalPrice: 175.00,
     badge: "TENDENCIA",
-    rating: 4.7,
-    reviews: 45,
-    sizes: [37, 38, 39, 40, 41, 42, 43],
-    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
-    description: "Zapatillas de vestir estilo urbano casual en tono blanco limpio con acentos metálicos. Máxima versatilidad para combinar con jeans, ropa deportiva o casual.",
-    specs: {
-      suela: "Copa de goma vulcanizada duradera",
-      material: "Cuero sintético de alta resistencia facil de limpiar",
-      plantilla: "Acolchada para confort todo el día",
-      uso: "Uso diario, Casual, Salidas"
-    }
-  },
-  {
-    id: "chimpun-04",
-    name: "Chimpunes Predator Control TF (Pasto Sintético)",
-    category: "chimpunes",
-    gender: "hombres",
-    price: 175.00,
-    originalPrice: 210.00,
-    badge: "NUEVO",
-    rating: 4.8,
-    reviews: 21,
-    sizes: [39, 40, 41, 42, 43],
-    image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80",
-    description: "Chimpunes equipados con zonas de fricción engomadas Demonskin para darle mayor efecto y curva a tus disparos. Suela optimizada para arranques explosivos.",
-    specs: {
-      suela: "Goma TF de alta densidad para grass sintético",
-      material: "Sintético con microesferas de agarre",
-      peso: "225g",
-      uso: "Fútbol sintético / Fulbito"
-    }
-  },
-  {
-    id: "running-03",
-    name: "Zapatillas Trail Runner Waterproof (Montaña/Pista)",
-    category: "running",
-    gender: "hombres",
-    price: 169.00,
-    originalPrice: 205.00,
-    badge: "RESISTENTE",
     rating: 4.9,
     reviews: 37,
-    sizes: [39, 40, 41, 42, 43, 44],
-    image: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=800&q=80",
-    description: "Zapatillas todoterreno con suela tipo taco agresivo y membrana resistente al agua. Ideales para el clima de Amazonas y terrenos mixtos de tierra y asfalto.",
+    sizes: [35, 36, 37, 38, 39],
+    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
+    description: "Estilo urbano moderno de alta calidad. Combina elegancia y comodidad para outfits deportivos o casuales en cualquier ocasión.",
     specs: {
-      suela: "Tacos de tracción antideslizante multi-superficie",
-      material: "Malla repelente al agua con puntera reforzada",
-      plantilla: "Anti-impacto en talón",
-      uso: "Outdoor, Trail, Treking, Caminatas"
+      suela: "Goma vulcanizada de alta durabilidad",
+      material: "Sintético premium fácil de limpiar",
+      plantilla: "Confort Plus acolchada",
+      uso: "Uso diario, Moda urbana, Paseos"
+    }
+  },
+
+  // --- SECCIÓN NIÑOS (KIDS / JUNIOR) ---
+  {
+    id: "ps-kids-01",
+    name: "Zapatillas Platanitos Kids Speed Runner (Niños)",
+    category: "ninos",
+    audience: "ninos",
+    price: 119.00,
+    originalPrice: 145.00,
+    badge: "OFERTA KIDS",
+    rating: 4.9,
+    reviews: 29,
+    sizes: [28, 29, 30, 31, 32, 33, 34, 35],
+    image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80",
+    description: "Zapatillas deportivas infantiles super resistentes con ajuste de pasador y pega-pega seguro. Protección reforzada en punta para juegos e inicial/colegio.",
+    specs: {
+      suela: "Goma anti-deslizante con protección frontal",
+      material: "Malla reforzada lavable",
+      ajuste: "Doble pega-pega de fácil sujeción",
+      uso: "Colegio, Parque, Juegos, Deporte Infantil"
+    }
+  },
+  {
+    id: "ps-kids-02",
+    name: "Chimpunes Platanitos Junior Star (Niños)",
+    category: "chimpunes",
+    audience: "ninos",
+    price: 129.00,
+    originalPrice: 155.00,
+    badge: "NUEVO KIDS",
+    rating: 5.0,
+    reviews: 22,
+    sizes: [30, 31, 32, 33, 34, 35],
+    image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80",
+    description: "Chimpunes de fútbol diseñados para niños apasionados por el deporte. Excelente agarre en canchas sintéticas y de gras natural para evitar caídas.",
+    specs: {
+      suela: "Tacos de goma suaves de alta tracción",
+      material: "Sintético duradero con refuerzo lateral",
+      peso: "170g ultraligero",
+      uso: "Fútbol Infantil, Academia deportiva"
+    }
+  },
+
+  // --- MÁS MODELOS DESTACADOS ---
+  {
+    id: "ps-unisex-01",
+    name: "Zapatillas Platanitos Sport Black Edition (Unisex)",
+    category: "urbanas",
+    audience: "hombres",
+    price: 155.00,
+    originalPrice: 195.00,
+    badge: "EXCLUSIVO",
+    rating: 4.8,
+    reviews: 50,
+    sizes: [37, 38, 39, 40, 41, 42, 43],
+    image: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=800&q=80",
+    description: "Modelo deportivo all-black elegante y versátil. Construcción robusta, plantilla ergonómica y resistencia al desgaste diario.",
+    specs: {
+      suela: "Goma de tracción multi-terreno",
+      material: "Sintético repelente al agua",
+      plantilla: "Absorbente de impactos",
+      uso: "Uso diario, Deporte, Outdoor"
+    }
+  },
+  {
+    id: "ps-kids-03",
+    name: "Zapatillas Platanitos Kids Fashion Color (Niñas/Niños)",
+    category: "ninos",
+    audience: "ninos",
+    price: 115.00,
+    originalPrice: 140.00,
+    badge: "DIVERTIMIENTO",
+    rating: 4.9,
+    reviews: 18,
+    sizes: [28, 29, 30, 31, 32, 33, 34],
+    image: "https://images.unsplash.com/photo-1507464098880-e367bc5d2c08?auto=format&fit=crop&w=800&q=80",
+    description: "Zapatillas juveniles e infantiles súper coloridas, flexibles y cómodas para las aventuras diarias de los más pequeños.",
+    specs: {
+      suela: "EVA suave ultraligera",
+      material: "Malla flexible de secado rápido",
+      uso: "Juegos, Recreación, Uso diario"
     }
   }
 ];

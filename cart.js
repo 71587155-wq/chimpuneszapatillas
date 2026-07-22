@@ -1,14 +1,14 @@
-// Gestor del Carrito y Envíos a WhatsApp para Chimpunes Zapatillas
+// Gestor del Carrito e Integración WhatsApp para PLATANITOS SPORT
 
 class CartManager {
   constructor() {
-    this.cart = JSON.parse(localStorage.getItem("cz_cart")) || [];
-    this.selectedSizes = {}; // Mapeo de producto ID -> Talla seleccionada
+    this.cart = JSON.parse(localStorage.getItem("ps_cart")) || [];
+    this.selectedSizes = {};
     this.initEvents();
   }
 
   saveCart() {
-    localStorage.setItem("cz_cart", JSON.stringify(this.cart));
+    localStorage.setItem("ps_cart", JSON.stringify(this.cart));
     this.updateUI();
   }
 
@@ -17,10 +17,9 @@ class CartManager {
   }
 
   getSelectedSize(productId) {
-    // Si no ha seleccionado talla, tomar la primera disponible o retornar por defecto
     if (this.selectedSizes[productId]) return this.selectedSizes[productId];
     const product = PRODUCTS.find(p => p.id === productId);
-    return product && product.sizes.length > 0 ? product.sizes[0] : 40;
+    return product && product.sizes.length > 0 ? product.sizes[0] : 38;
   }
 
   addToCart(productId, customSize = null) {
@@ -37,6 +36,7 @@ class CartManager {
         id: product.id,
         name: product.name,
         category: product.category,
+        audience: product.audience,
         price: product.price,
         image: product.image,
         size: size,
@@ -82,34 +82,34 @@ class CartManager {
   generateWhatsAppLink(customerName = "", deliveryAddress = "", deliveryOption = "envio") {
     if (this.cart.length === 0) return null;
 
-    let message = `¡Hola *Chimpunes Zapatillas*! 👋\n`;
-    message += `Quiero realizar un pedido desde el sitio web con rapidez y la mejor calidad:\n\n`;
-    message += `👟 *PRODUCTOS SOLICITADOS:*\n`;
+    let message = `¡Hola *PLATANITOS SPORT*! 👟\n`;
+    message += `Deseo hacer el siguiente pedido con entrega rapidez, puntualidad y disponibilidad inmediata:\n\n`;
+    message += `🛒 *PRODUCTOS SELECCIONADOS:*\n`;
 
     this.cart.forEach((item, index) => {
       message += `${index + 1}. *${item.name}*\n`;
       message += `   - Talla: *${item.size}*\n`;
       message += `   - Cantidad: ${item.quantity}\n`;
-      message += `   - Precio: S/ ${(item.price * item.quantity).toFixed(2)}\n\n`;
+      message += `   - Subtotal: S/ ${(item.price * item.quantity).toFixed(2)}\n\n`;
     });
 
     const total = this.getTotalPrice().toFixed(2);
     message += `💰 *TOTAL A PAGAR:* *S/ ${total}*\n\n`;
 
-    message += `📍 *INFORMACIÓN DEL PEDIDO:*\n`;
+    message += `📍 *DATOS DE ENTREGA:*\n`;
     if (customerName.trim()) {
       message += `• *Cliente:* ${customerName.trim()}\n`;
     }
     if (deliveryOption === "tienda") {
       message += `• *Modalidad:* Recojo en Tienda (${STORE_CONFIG.address})\n`;
     } else {
-      message += `• *Modalidad:* Envío a Domicilio (Bagua Grande / Amazonas)\n`;
+      message += `• *Modalidad:* Envío Inmediato a Domicilio (Bagua Grande / Amazonas)\n`;
       if (deliveryAddress.trim()) {
         message += `• *Dirección:* ${deliveryAddress.trim()}\n`;
       }
     }
 
-    message += `\nQuedo a la espera de su confirmación para concretar el pago (Yape / Plin / Efectivo). ¡Muchas gracias!`;
+    message += `\nPor favor confirmen la disponibilidad y método de pago (Yape / Plin / Efectivo). ¡Muchas gracias!`;
 
     const encodedMessage = encodeURIComponent(message);
     return `https://wa.me/${STORE_CONFIG.whatsappFull}?text=${encodedMessage}`;
@@ -120,13 +120,13 @@ class CartManager {
     if (!product) return;
     const finalSize = size || this.getSelectedSize(productId);
 
-    let message = `¡Hola *Chimpunes Zapatillas*! 👋\n`;
-    message += `Deseo comprar este producto directamente con rapidez y garantía:\n\n`;
+    let message = `¡Hola *PLATANITOS SPORT*! 👟\n`;
+    message += `Deseo comprar directamente este modelo:\n\n`;
     message += `👟 *${product.name}*\n`;
     message += `• Talla: *${finalSize}*\n`;
     message += `• Precio: *S/ ${product.price.toFixed(2)}*\n\n`;
     message += `📍 Tienda: ${STORE_CONFIG.address}\n\n`;
-    message += `¿Tienen disponible la talla *${finalSize}* para entrega o recojo inmediato?`;
+    message += `¿Tienen disponible la talla *${finalSize}* para entrega rápida e inmediata?`;
 
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/${STORE_CONFIG.whatsappFull}?text=${encoded}`, '_blank');
